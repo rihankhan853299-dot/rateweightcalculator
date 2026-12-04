@@ -1,839 +1,920 @@
-/* =================================
-   1. Basic Reset
-================================= */
-
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
-/* =================================
-   2. Body
-================================= */
+:root {
+    color-scheme: dark;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #edf3ff;
+    background: #080d1a;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
 
 body {
     min-height: 100vh;
     min-height: 100dvh;
-
-    padding: 24px 16px;
-
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-
-    font-family: Arial, sans-serif;
-
-    background: #050b18;
-    color: #f8fafc;
+    margin: 0;
+    padding: 32px 16px;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 10% 12%, rgba(76, 101, 238, 0.2), transparent 34rem),
+        radial-gradient(ellipse at 92% 84%, rgba(33, 190, 166, 0.12), transparent 30rem),
+        #080d1a;
 }
 
-/* =================================
-   3. Main Calculator
-================================= */
+button,
+input {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
 
 .calculator {
-    width: 100%;
-    max-width: 520px;
-
-    padding: 24px;
-
-    border: 1px solid #152640;
+    width: min(100%, 840px);
+    padding: 28px;
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "panel keypad"
+        "panel action";
+    grid-template-columns: minmax(0, 1.2fr) minmax(250px, 0.8fr);
+    grid-template-rows: auto auto auto;
+    gap: 18px 22px;
+    border: 1px solid #263552;
     border-radius: 28px;
-
-    background: linear-gradient(
-        145deg,
-        #0c172b,
-        #081121
-    );
-
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(155deg, rgba(20, 31, 53, 0.98), rgba(13, 22, 39, 0.99));
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(91, 126, 201, 0.08);
 }
 
-/* =================================
-   4. Header
-================================= */
-
 .app-header {
+    grid-area: header;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 16px;
+    min-width: 0;
+}
 
-    gap: 14px;
-    margin-bottom: 26px;
+.brand-mark {
+    width: 56px;
+    height: 56px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    color: #fff;
+    background: linear-gradient(145deg, #5c7cff, #7856e8);
+    box-shadow: 0 9px 24px rgba(96, 106, 235, 0.3);
+}
+
+.brand-mark svg {
+    width: 30px;
+    height: 30px;
+}
+
+.heading-copy {
+    min-width: 0;
 }
 
 .app-header h1 {
-    font-size: clamp(23px, 5vw, 32px);
-    line-height: 1.2;
-    letter-spacing: -0.7px;
+    margin: 0;
+    color: #f3f6ff;
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1.12;
+    letter-spacing: -0.8px;
 }
 
-.app-header p {
-    margin-top: 8px;
-
-    color: #a9bad2;
-    font-size: 15px;
-    line-height: 1.5;
+.calculator-panel {
+    grid-area: panel;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #283956;
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(22, 35, 59, 0.96), rgba(16, 27, 47, 0.98));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
 }
 
-.app-icon {
-    width: 58px;
-    height: 58px;
-    flex-shrink: 0;
+.mode-heading {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
 
+.mode-heading h2 {
+    margin: 0;
+    color: #e2eaff;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.mode-heading p {
+    margin: 0;
+    color: #8d9bb5;
+    font-size: 11px;
+}
+
+.mode-switch {
+    margin-bottom: 18px;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    border: 1px solid #293854;
+    border-radius: 13px;
+    background: #0c1629;
+}
+
+.mode-button {
+    min-width: 0;
+    min-height: 46px;
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #a0aec7;
+    background: transparent;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.mode-button > span:last-child {
+    min-width: 0;
+}
+
+.mode-button.is-active {
+    border-color: #687cff;
+    color: #fff;
+    background: linear-gradient(120deg, #466cf0, #6658d9);
+    box-shadow: 0 5px 16px rgba(77, 100, 226, 0.25);
+}
+
+.mode-button:hover:not(.is-active) {
+    color: #e2eaff;
+    background: rgba(130, 153, 196, 0.1);
+}
+
+.mode-icon {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 auto;
     display: grid;
     place-items: center;
-
-    border-radius: 18px;
-
-    color: #60adff;
-    background: #1b2e4a;
+    border-radius: 7px;
+    color: inherit;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 14px;
+    font-weight: 800;
 }
 
-.app-icon svg {
-    width: 34px;
-    height: 34px;
-}
-
-/* =================================
-   5. Display Card
-================================= */
-
-.display-card {
-    padding: 20px;
-
-    border: 1px solid #243b59;
-    border-radius: 24px;
-
-    background: linear-gradient(
-        145deg,
-        #192d47,
-        #14243b
-    );
+.mode-button.is-active .mode-icon {
+    background: rgba(255, 255, 255, 0.18);
 }
 
 .input-group label {
     display: block;
+    margin-bottom: 6px;
+    color: #bcc9df;
+    font-size: 12px;
+    font-weight: 700;
+}
 
-    margin-bottom: 8px;
-
-    color: #b2c3db;
-    font-size: 15px;
+.input-group label span {
+    color: #8190aa;
+    font-weight: 500;
 }
 
 .input-wrapper {
+    min-height: 54px;
+    padding: 0 13px;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
+    border: 1px solid #30425f;
+    border-radius: 12px;
+    background: #0b1527;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
-.input-wrapper span {
-    color: #ffffff;
-    font-size: 28px;
-    font-weight: 700;
+.input-group.active .input-wrapper,
+.input-wrapper:focus-within {
+    border-color: #62cdbb;
+    box-shadow: 0 0 0 3px rgba(67, 205, 182, 0.13);
 }
 
-.input-wrapper input {
+.input-group input {
     width: 100%;
     min-width: 0;
-
-    padding: 4px 0;
-
-    border: none;
-    outline: none;
-
-    color: #ffffff;
+    padding: 8px 0;
+    border: 0;
+    outline: 0;
+    color: #f3f6ff;
     background: transparent;
-
-    font-size: clamp(26px, 6vw, 36px);
-    font-weight: 700;
+    font-size: 22px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
 }
 
-.input-wrapper input::placeholder {
-    color: #71839c;
-    opacity: 1;
+.input-group input::placeholder {
+    color: #74839e;
+    font-size: 16px;
+    font-weight: 500;
 }
 
-.input-wrapper:focus-within {
-    border-radius: 6px;
-    box-shadow: 0 2px 0 #3996ff;
+.input-group input[aria-invalid="true"] {
+    color: #ff9ca8;
 }
 
-/* Divider */
-
-.display-divider {
-    height: 2px;
-
-    margin: 18px 0;
-
-    background: #30445f;
+.input-prefix {
+    flex: 0 0 auto;
+    color: #8da7ff;
+    font-size: 20px;
+    font-weight: 750;
 }
 
-/* =================================
-   6. Large Result Card
-================================= */
+.backspace-button {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 9px;
+    color: #a8b5ca;
+    background: #1c2a41;
+    font-size: 19px;
+    cursor: pointer;
+    transition: color 160ms ease, background 160ms ease;
+}
 
-.result-card {
-    min-height: 132px;
+.backspace-button:hover {
+    color: #dce7ff;
+    background: #2a3d5d;
+}
 
-    margin-top: 22px;
-    padding: 18px;
-
+.input-divider {
+    height: 16px;
+    padding-left: 22px;
     display: flex;
     align-items: center;
-    gap: 16px;
+}
 
-    border: 1px solid #075d55;
-    border-radius: 18px;
+.input-divider span {
+    width: 1px;
+    height: 100%;
+    background: #30415b;
+}
 
-    background: linear-gradient(
-        135deg,
-        #0d343a,
-        #10303b
-    );
+.input-help {
+    min-height: 14px;
+    margin: 6px 0 0;
+    color: #8998b2;
+    font-size: 10px;
+}
+
+.result-card {
+    min-height: 82px;
+    margin-top: 14px;
+    padding: 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #246451;
+    border-radius: 15px;
+    background: linear-gradient(120deg, #102d2c, #123a35);
 }
 
 .result-icon {
-    width: 48px;
-    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: #60e0b5;
+    background: rgba(76, 215, 171, 0.14);
+}
 
-    text-align: center;
-
-    font-size: 38px;
-    color: #4af0ad;
+.result-icon svg {
+    width: 23px;
+    height: 23px;
 }
 
 .result-content {
-    flex: 1;
     min-width: 0;
 }
 
 #result-label {
-    margin-bottom: 7px;
-
-    color: #9ae9d6;
-    font-size: 14px;
-    line-height: 1.4;
+    margin: 0 0 4px;
+    color: #9dcbbd;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.35;
 }
 
 #result {
-    color: #45f0a4;
-
-    font-size: clamp(28px, 7vw, 40px);
+    display: block;
+    color: #69e8bb;
+    font-size: clamp(24px, 4vw, 32px);
     font-weight: 800;
-    line-height: 1.2;
-
+    line-height: 1.15;
     overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
 }
 
-/* =================================
-   7. Calculator Keypad
-================================= */
+.error-message {
+    margin: 8px 0 0;
+    color: #ff9ca8;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.35;
+}
 
 .keypad {
+    grid-area: keypad;
+    min-width: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 10px;
-    margin-top: 22px;
+    grid-template-rows: repeat(4, minmax(54px, 1fr));
+    gap: 9px;
 }
 
 .key {
     min-width: 0;
-    min-height: 66px;
-
-    border: 1px solid #30445f;
-    border-radius: 16px;
-
-    background: #223650;
-    color: #ffffff;
-
-    font-size: 26px;
+    min-height: 54px;
+    border: 1px solid #30415c;
+    border-radius: 13px;
+    color: #e2eaff;
+    background: linear-gradient(155deg, #202f49, #19263d);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+    font-size: 21px;
     font-weight: 700;
-
     cursor: pointer;
     touch-action: manipulation;
-
-    transition:
-        background 0.15s ease,
-        transform 0.15s ease;
+    transition: border-color 140ms ease, color 140ms ease, background 140ms ease, transform 140ms ease;
 }
 
 .key:hover {
-    background: #304a6a;
+    border-color: #526a98;
+    color: #fff;
+    background: #293b5c;
 }
 
 .key:active {
-    transform: scale(0.96);
+    transform: scale(0.97);
 }
 
 .clear-key {
-    background: #482b37;
-    color: #ff91a3;
-    border-color: #613744;
+    border-color: #694451;
+    color: #ff9ba8;
+    background: linear-gradient(145deg, #3b2937, #302431);
+    font-size: 13px;
+    letter-spacing: 0.3px;
 }
 
 .clear-key:hover {
-    background: #613744;
+    border-color: #8a5360;
+    color: #ffc0c8;
+    background: #482e3d;
 }
 
-.decimal-key {
-    display: none;
-}
-
-/* =================================
-   8. Calculation Buttons
-================================= */
-
-.action-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-
-    margin-top: 22px;
-}
-
-#find,
-#find2 {
+.calculate-button {
+    grid-area: action;
     width: 100%;
-    min-height: 74px;
-
-    padding: 16px 12px;
-
-    border: 1px solid transparent;
-    border-radius: 18px;
-
-    color: #ffffff;
-
-    font-size: clamp(16px, 4vw, 21px);
-    font-weight: 700;
-
+    min-height: 54px;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(110deg, #5575ff, #765be9);
+    box-shadow: 0 9px 22px rgba(87, 100, 229, 0.28);
+    font-size: 16px;
+    font-weight: 750;
     cursor: pointer;
     touch-action: manipulation;
-
-    transition:
-        transform 0.15s ease,
-        filter 0.15s ease;
+    transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
 }
 
-#find {
-    background: linear-gradient(110deg, #0879ff, #0755f5);
-    border-color: #168cff;
+.calculate-button:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 12px 26px rgba(87, 100, 229, 0.36);
 }
 
-#find2 {
-    background: linear-gradient(110deg, #0dc79b, #009e7d);
-    border-color: #00d8ac;
+.calculate-button:active {
+    transform: translateY(1px);
 }
 
-#find:hover,
-#find2:hover {
-    filter: brightness(1.1);
+:where(button, input):focus-visible {
+    outline: 3px solid rgba(124, 160, 255, 0.72);
+    outline-offset: 3px;
 }
 
-#find:active,
-#find2:active {
-    transform: scale(0.98);
-}
-
-/* =================================
-   9. Footer
-================================= */
-
-.footer-text {
-    margin-top: 20px;
-
-    text-align: center;
-
-    color: #8193ad;
-    font-size: 12px;
-}
-
-/* =================================
-   10. Mobile Responsive
-================================= */
-
-@media (max-width: 480px) {
-
-    body {
-        padding: 14px 10px;
-    }
-
-    .calculator {
-        padding: 18px 14px;
-        border-radius: 22px;
-    }
-
-    .app-header {
-        margin-bottom: 20px;
-    }
-
-    .app-header p {
-        font-size: 13px;
-    }
-
-    .app-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-    }
-
-    .app-icon svg {
-        width: 28px;
-        height: 28px;
-    }
-
-    .display-card {
-        padding: 16px 14px;
-        border-radius: 19px;
-    }
-
-    .input-wrapper input {
-        font-size: 28px;
-    }
-
-    .result-card {
-        min-height: 130px;
-        padding: 14px 10px;
-        gap: 10px;
-    }
-
-    .result-icon {
-        width: 36px;
-        font-size: 30px;
-    }
-
-    #result {
-        font-size: clamp(25px, 7vw, 34px);
-    }
-
-    .keypad {
-        gap: 8px;
-    }
-
-    .key {
-        min-height: 60px;
-        border-radius: 13px;
-        font-size: 24px;
-    }
-
-    #find,
-    #find2 {
-        min-height: 66px;
-        border-radius: 15px;
-    }
-}
-
-/* =================================
-   11. Very Small Screens
-================================= */
-
-@media (max-width: 350px) {
-
-    body {
-        padding: 8px;
-    }
-
-    .calculator {
-        padding: 14px 10px;
-    }
-
-    .app-header h1 {
-        font-size: 22px;
-    }
-
-    .app-header p {
-        font-size: 12px;
-    }
-
-    .display-card {
-        padding: 13px 10px;
-    }
-
-    .input-wrapper input {
-        font-size: 24px;
-    }
-
-    .result-card {
-        gap: 6px;
-        padding: 12px 7px;
-    }
-
-    .result-icon {
-        width: 28px;
-        font-size: 25px;
-    }
-
-    #result {
-        font-size: 23px;
-    }
-
-    .key {
-        min-height: 54px;
-        font-size: 22px;
-    }
-}
-
-
-/* =================================
-   12. Compact Mobile Calculator
-   No-scroll layout
-================================= */
-
-@media (max-width: 480px) {
-
-    body {
-        min-height: 100dvh;
-        height: 100dvh;
-
-        padding: 6px 8px;
-        overflow: hidden;
-
-        align-items: center;
-        justify-content: center;
-    }
-
-    .calculator {
-        width: 100%;
-        max-width: 400px;
-
-        padding: 10px;
-        border-radius: 18px;
-
-        display: flex;
-        flex-direction: column;
-        gap: 0;
-    }
-
-    /* Compact Header */
-
-    .app-header {
-        margin-bottom: 10px;
-        gap: 8px;
-    }
-
-    .app-header h1 {
-        font-size: 21px;
-        letter-spacing: -0.5px;
-    }
-
-    .app-header p {
-        margin-top: 3px;
-        font-size: 12px;
-    }
-
-    .app-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-    }
-
-    .app-icon svg {
-        width: 23px;
-        height: 23px;
-    }
-
-    /* Compact Input Card */
-
-    .display-card {
-        padding: 11px;
-        border-radius: 16px;
-    }
-
-    .input-group label {
-        margin-bottom: 2px;
-        font-size: 12px;
-    }
-
-    .input-wrapper {
-        gap: 5px;
-    }
-
-    .input-wrapper span {
-        font-size: 21px;
-    }
-
-    .input-wrapper input {
-        padding: 2px 0;
-        font-size: 23px;
-    }
-
-    .display-divider {
-        height: 1px;
-        margin: 8px 0;
-    }
-
-    /* Compact Result Card */
-
-    .result-card {
-        min-height: 68px;
-
-        margin-top: 10px;
-        padding: 9px;
-
-        gap: 8px;
-        border-radius: 13px;
-    }
-
-    .result-icon {
-        width: 30px;
-        font-size: 24px;
-    }
-
-    #result-label {
-        margin-bottom: 2px;
-        font-size: 11px;
-    }
-
-    #result {
-        font-size: clamp(22px, 6vw, 28px);
-        line-height: 1.15;
-    }
-
-    /* Compact Number Keypad */
-
-    .keypad {
-        gap: 5px;
-        margin-top: 10px;
-    }
-
-    .key {
-        min-height: 38px;
-        padding: 3px;
-
-        border-radius: 9px;
-        font-size: 20px;
-    }
-
-    /* Compact Action Buttons */
-
-    .action-buttons {
-        gap: 7px;
-        margin-top: 10px;
-    }
-
-    #find,
-    #find2 {
-        min-height: 44px;
-        padding: 8px 5px;
-
-        border-radius: 11px;
-        font-size: 15px;
-    }
-
-    /* Hide decorative footer to save space */
-
-    .footer-text {
-        display: none;
-    }
-}
-
-/* Short Mobile Screens */
-
-@media (max-width: 480px) and (max-height: 750px) {
-
-    body {
-        padding: 3px 6px;
-    }
-
-    .calculator {
-        padding: 7px;
-    }
-
-    .app-header {
-        margin-bottom: 6px;
-    }
-
-    .display-card {
-        padding: 8px;
-    }
-
-    .result-card {
-        min-height: 56px;
-        margin-top: 6px;
-        padding: 6px;
-    }
-
-    .keypad {
-        margin-top: 6px;
-        gap: 4px;
-    }
-
-    .key {
-        min-height: 32px;
-        font-size: 18px;
-    }
-
-    .action-buttons {
-        margin-top: 6px;
-        gap: 5px;
-    }
-
-    #find,
-    #find2 {
-        min-height: 36px;
-        padding: 5px;
-        font-size: 13px;
-    }
-}
-
-
-/* =================================
-   13. Full-Screen Calculator Layout
-================================= */
-
-@media (max-width: 480px) {
-
+@media (max-width: 640px) {
     body {
         height: 100vh;
         height: 100dvh;
         min-height: 0;
-
-        padding: 10px 8px;
-
-        display: flex;
-        align-items: stretch;
-        justify-content: center;
-
-        overflow-y: auto;
+        padding: 8px;
+        overflow: hidden;
     }
 
     .calculator {
-        width: 100%;
-        max-width: 400px;
-
-        min-height: 100%;
-        padding: 12px;
-
+        width: min(100%, 460px);
+        height: 100%;
+        padding: 16px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-
-        margin: 0 auto;
+        gap: 0;
     }
 
-    /* Header */
-
     .app-header {
+        gap: 11px;
         margin-bottom: 10px;
     }
 
+    .brand-mark {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+    }
+
+    .brand-mark svg {
+        width: 25px;
+        height: 25px;
+    }
+
     .app-header h1 {
-        font-size: clamp(22px, 5.5vw, 28px);
+        font-size: 23px;
     }
 
-    .app-header p {
-        font-size: 13px;
+    .calculator-panel {
+        flex: 0 0 auto;
+        padding: 13px;
+        border-radius: 17px;
     }
 
-    /* Input and Result Section */
-
-    .display-card {
-        padding: 14px;
+    .mode-heading {
+        margin-bottom: 8px;
     }
 
-    .input-group label {
-        font-size: 13px;
-    }
-
-    .input-wrapper input {
-        font-size: clamp(24px, 6vw, 30px);
-    }
-
-    .display-divider {
-        margin: 12px 0;
-    }
-
-    /* Result should remain clearly visible */
-
-    .result-card {
-        min-height: 85px;
-        margin-top: 14px;
-        padding: 12px;
-    }
-
-    #result-label {
+    .mode-heading h2 {
         font-size: 12px;
     }
 
-    #result {
-        font-size: clamp(24px, 6vw, 32px);
+    .mode-heading p {
+        font-size: 10px;
     }
 
-    /* Keypad fills available space */
+    .mode-switch {
+        margin-bottom: 11px;
+        padding: 4px;
+        gap: 4px;
+        border-radius: 11px;
+    }
+
+    .mode-button {
+        min-height: 40px;
+        padding: 6px 4px;
+        gap: 5px;
+        font-size: 10px;
+    }
+
+    .mode-icon {
+        width: 19px;
+        height: 19px;
+        font-size: 13px;
+    }
+
+    .input-group label {
+        margin-bottom: 4px;
+        font-size: 11px;
+    }
+
+    .input-wrapper {
+        min-height: 46px;
+        padding: 0 10px;
+        gap: 8px;
+        border-radius: 10px;
+    }
+
+    .input-group input {
+        padding: 7px 0;
+        font-size: 20px;
+    }
+
+    .input-group input::placeholder {
+        font-size: 15px;
+    }
+
+    .input-prefix {
+        font-size: 18px;
+    }
+
+    .backspace-button {
+        width: 31px;
+        height: 31px;
+        font-size: 17px;
+    }
+
+    .input-divider {
+        height: 10px;
+        padding-left: 19px;
+    }
+
+    .input-help {
+        min-height: 12px;
+        margin-top: 4px;
+        font-size: 10px;
+    }
+
+    .result-card {
+        min-height: 60px;
+        margin-top: 9px;
+        padding: 8px 10px;
+        gap: 9px;
+        border-radius: 12px;
+    }
+
+    .result-icon {
+        width: 33px;
+        height: 33px;
+        border-radius: 9px;
+    }
+
+    .result-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #result-label {
+        margin-bottom: 3px;
+        font-size: 10px;
+    }
+
+    #result {
+        font-size: clamp(22px, 6vw, 27px);
+    }
+
+    .error-message {
+        margin-top: 5px;
+        font-size: 10px;
+    }
 
     .keypad {
-        flex: 1;
-        grid-template-rows: repeat(4, minmax(42px, 1fr));
-
-        gap: 7px;
-        margin-top: 14px;
-        margin-bottom: 12px;
+        flex: 1 1 auto;
+        min-height: 0;
+        grid-template-rows: repeat(4, minmax(40px, 1fr));
+        gap: 6px;
+        margin: 9px 0;
     }
 
     .key {
         height: 100%;
-        min-height: 42px;
+        min-height: 40px;
+        border-radius: 11px;
+        font-size: 19px;
+    }
 
-        font-size: 23px;
+    .clear-key {
+        font-size: 12px;
+    }
+
+    .calculate-button {
+        flex: 0 0 auto;
+        min-height: 46px;
+        padding: 9px 12px;
         border-radius: 12px;
-    }
-
-    /* Both action buttons */
-
-    .action-buttons {
-        gap: 10px;
-        margin-top: 0;
-    }
-
-    #find,
-    #find2 {
-        min-height: 52px;
-        padding: 10px;
-
-        font-size: clamp(15px, 4vw, 18px);
-    }
-
-    .footer-text {
-        display: none;
+        font-size: 15px;
     }
 }
 
-/* Short screens: reduce spacing only when necessary */
-
-@media (max-width: 480px) and (max-height: 700px) {
+@media (max-width: 360px) {
+    body {
+        padding: 6px;
+    }
 
     .calculator {
-        padding: 8px;
+        padding: 12px;
+    }
+
+    .brand-mark {
+        width: 40px;
+        height: 40px;
+    }
+
+    .app-header h1 {
+        font-size: 21px;
+    }
+
+    .calculator-panel {
+        padding: 10px;
+    }
+
+    .mode-button {
+        gap: 3px;
+        font-size: 9px;
+    }
+
+    .mode-icon {
+        width: 17px;
+        height: 17px;
+    }
+}
+
+@media (max-width: 640px) and (max-height: 700px) {
+    body {
+        padding: 5px 8px;
+    }
+
+    .calculator {
+        padding: 9px 11px;
     }
 
     .app-header {
-        margin-bottom: 6px;
+        margin-bottom: 5px;
     }
 
-    .display-card {
-        padding: 9px;
+    .brand-mark {
+        width: 36px;
+        height: 36px;
     }
 
-    .result-card {
-        min-height: 65px;
-        margin-top: 8px;
-        padding: 8px;
+    .brand-mark svg {
+        width: 20px;
+        height: 20px;
     }
 
-    .keypad {
-        gap: 4px;
-        margin-top: 8px;
-        margin-bottom: 8px;
+    .app-header h1 {
+        font-size: 20px;
     }
 
-    .key {
+    .calculator-panel {
+        padding: 8px 10px;
+    }
+
+    .mode-heading {
+        margin-bottom: 5px;
+    }
+
+    .mode-switch {
+        margin-bottom: 7px;
+    }
+
+    .mode-button {
         min-height: 35px;
     }
 
-    #find,
-    #find2 {
-        min-height: 43px;
+    .input-group label {
+        margin-bottom: 2px;
+        font-size: 10px;
+    }
+
+    .input-wrapper {
+        min-height: 39px;
+    }
+
+    .input-group input {
+        font-size: 18px;
+    }
+
+    .input-divider {
+        height: 8px;
+    }
+
+    .input-help {
+        min-height: 10px;
+        margin-top: 3px;
+        font-size: 9px;
+    }
+
+    .result-card {
+        min-height: 50px;
+        margin-top: 6px;
+        padding: 6px 8px;
+    }
+
+    .result-icon {
+        width: 29px;
+        height: 29px;
+    }
+
+    #result {
+        font-size: 21px;
+    }
+
+    .keypad {
+        grid-template-rows: repeat(4, minmax(36px, 1fr));
+        gap: 5px;
+        margin: 5px 0;
+    }
+
+    .key {
+        min-height: 36px;
+        border-radius: 9px;
+    }
+
+    .calculate-button {
+        min-height: 41px;
+    }
+}
+
+@media (max-width: 640px) and (max-height: 620px) {
+    body {
+        padding: 4px 8px;
+    }
+
+    .calculator {
+        padding: 7px 10px;
+    }
+
+    .app-header {
+        margin-bottom: 3px;
+    }
+
+    .input-help {
+        display: none;
+    }
+
+    .calculator-panel {
+        padding: 7px 9px;
+    }
+
+    .mode-heading {
+        margin-bottom: 4px;
+    }
+
+    .mode-switch {
+        margin-bottom: 5px;
+    }
+
+    .mode-button {
+        min-height: 32px;
+    }
+
+    .input-group label {
+        margin-bottom: 1px;
+    }
+
+    .input-wrapper {
+        min-height: 36px;
+    }
+
+    .input-divider {
+        height: 6px;
+    }
+
+    .result-card {
+        min-height: 46px;
+        margin-top: 5px;
+        padding: 5px 7px;
+    }
+
+    .result-icon {
+        width: 27px;
+        height: 27px;
+    }
+
+    #result {
+        font-size: 20px;
+    }
+
+    .keypad {
+        grid-template-rows: repeat(4, minmax(30px, 1fr));
+        gap: 4px;
+        margin: 4px 0;
+    }
+
+    .key {
+        min-height: 30px;
+    }
+
+    .calculate-button {
+        min-height: 37px;
+    }
+
+    .error-message {
+        margin: 1px 0 0;
+        font-size: 9px;
+        line-height: 1.2;
+    }
+}
+
+@media (max-width: 640px) and (max-height: 520px) {
+    body {
+        padding: 0 8px;
+    }
+
+    .calculator {
+        padding: 3px 8px;
+    }
+
+    .app-header {
+        margin-bottom: 2px;
+    }
+
+    .brand-mark {
+        width: 30px;
+        height: 30px;
+    }
+
+    .brand-mark svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .mode-heading p {
+        display: none;
+    }
+
+    .app-header h1 {
+        font-size: 18px;
+    }
+
+    .calculator-panel {
+        padding: 5px 8px;
+    }
+
+    .mode-heading {
+        margin-bottom: 3px;
+    }
+
+    .mode-switch {
+        margin-bottom: 4px;
+    }
+
+    .mode-button {
+        min-height: 30px;
+    }
+
+    .input-wrapper {
+        min-height: 34px;
+    }
+
+    .input-divider {
+        height: 5px;
+    }
+
+    .result-card {
+        min-height: 42px;
+    }
+
+    .keypad {
+        grid-template-rows: repeat(4, minmax(28px, 1fr));
+    }
+
+    .key {
+        min-height: 28px;
+    }
+
+    .calculate-button {
+        min-height: 34px;
+    }
+}
+
+@media (max-width: 640px) and (max-height: 480px) {
+    body {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+        place-items: start center;
+    }
+
+    .calculator {
+        height: auto;
+        min-height: calc(100dvh - 2px);
+        margin: auto 0;
+    }
+
+    .brand-mark {
+        display: none;
+    }
+
+    .app-header {
+        justify-content: center;
+        margin-bottom: 0;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
